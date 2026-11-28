@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useNavigate, useParams } from 'react-router-dom';
-import { ArrowRight, Briefcase, Check, Copy, ExternalLink, FolderKanban, Code2, Globe, LayoutDashboard, LogOut, Mail, MapPin, Plus, Sparkles, Trash2, UserRound } from 'lucide-react';
+import { ArrowRight, Briefcase, ExternalLink, FolderKanban, Code2, Globe, LogOut, Mail, MapPin, Plus, Sparkles, Trash2, UserRound } from 'lucide-react';
 import { api } from './api';
 import { AuthProvider, useAuth } from './AuthContext';
 import './App.css';
@@ -55,7 +55,6 @@ function Dashboard() {
   const portfolio = data?.portfolio;
   const projects = data?.projects || [];
   const complete = [portfolio?.headline, portfolio?.bio, portfolio?.location, portfolio?.skills?.length, projects.length].filter(Boolean).length;
-  const publicUrl = `${window.location.origin}/u/${portfolio?.username || ''}`;
   return <AppShell><div className="page-heading"><div><div className="eyebrow">Overview</div><h1>Welcome, {user.name.split(' ')[0]}</h1></div><Link className="button button-primary" to="/projects"><Plus size={18} /> Add project</Link></div><section className="stat-grid"><article><span>Profile completion</span><strong>{Math.round((complete / 5) * 100)}%</strong><div className="progress"><i style={{ width: `${(complete / 5) * 100}%` }} /></div></article><article><span>Projects</span><strong>{projects.length}</strong><p>Showcased work</p></article><article><span>Portfolio status</span><strong>{portfolio?.published ? 'Published' : 'Draft'}</strong><p>{portfolio?.published ? 'Visible publicly' : 'Only you can view it'}</p></article></section><section className="panel"><div className="panel-heading"><div><h2>Recent projects</h2><p>Your latest work</p></div><Link to="/projects">Manage <ArrowRight size={16} /></Link></div>{projects.length ? <div className="project-list">{projects.slice(0, 4).map((project) => <article key={project._id}><span className="project-icon"><Briefcase size={20} /></span><div><h3>{project.title}</h3><p>{project.technologies?.join(' · ') || 'No technologies added'}</p></div>{project.projectLink && <a href={project.projectLink} target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`}><ExternalLink size={17} /></a>}</article>)}</div> : <div className="empty-state"><FolderKanban /><h3>No projects yet</h3><p>Add your first project to start building your portfolio.</p><Link className="button button-secondary" to="/projects">Create project</Link></div>}</section></AppShell>;
 }
 

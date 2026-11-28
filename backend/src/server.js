@@ -14,9 +14,18 @@ const protect = require('./middleware/auth');
 const { notFound, errorHandler } = require('./middleware/error');
 
 const app = express();
-const allowedOrigin = process.env.CLIENT_URL || 'http://localhost:5173';
+const allowedOrigins = (process.env.CLIENT_URL || 'http://127.0.0.1:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .concat(['http://localhost:5173', 'http://127.0.0.1:5173']);
 app.use(helmet());
-app.use(cors({ origin: allowedOrigin, credentials: true }));
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error('Origin is not allowed by CORS'));
+  },
+  credentials: true
+}));
 app.use(express.json({ limit: '1mb' }));
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, max: 30, standardHeaders: true, legacyHeaders: false }));
 

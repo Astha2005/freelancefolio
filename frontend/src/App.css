@@ -95,6 +95,11 @@ input:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px 
 .toggle-row small { color: var(--muted); }
 .form-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
 .success-text { color: var(--green); }
+.full-width { grid-column: 1 / -1; }
+.public-link-panel { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.public-link-panel div { min-width: 0; display: grid; gap: 5px; }
+.public-link-panel div > span { color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.public-link-panel strong { overflow-wrap: anywhere; color: var(--green-dark); font-size: 14px; }
 
 .projects-layout { display: grid; grid-template-columns: 360px 1fr; gap: 14px; align-items: start; }
 .project-form { display: grid; gap: 14px; }

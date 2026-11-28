@@ -86,7 +86,7 @@ function ProfilePage() {
 }
 
 function ProjectsPage() {
-  const empty = { title: '', description: '', technologies: '', projectImage: '', projectLink: '', githubLink: '' };
+  const empty = { title: '', description: '', technologies: '', projectLink: '', githubLink: '' };
   const [projects, setProjects] = useState([]);
   const [form, setForm] = useState(empty);
   const [editing, setEditing] = useState(null);
@@ -104,7 +104,7 @@ function ProjectsPage() {
   };
   const edit = (project) => {
     setEditing(project._id);
-    setForm({ title: project.title, description: project.description || '', technologies: (project.technologies || []).join(', '), projectImage: project.projectImage || '', projectLink: project.projectLink || '', githubLink: project.githubLink || '' });
+    setForm({ title: project.title, description: project.description || '', technologies: (project.technologies || []).join(', '), projectLink: project.projectLink || '', githubLink: project.githubLink || '' });
   };
   const remove = async (id) => {
     if (!window.confirm('Delete this project?')) return;
@@ -131,7 +131,6 @@ function ProjectsPage() {
         <section className="panel project-gallery">
           <h2>Your work <span>{projects.length}</span></h2>
           {projects.length ? <div className="gallery">{projects.map((project) => <article key={project._id}>
-            {project.projectImage ? <img src={project.projectImage} alt="" /> : <div className="project-placeholder"><Briefcase /></div>}
             <div className="project-card-body">
               <h3>{project.title}</h3><p>{project.description}</p>
               <div className="tag-row">{project.technologies?.map((tech) => <span key={tech}>{tech}</span>)}</div>
@@ -155,8 +154,10 @@ function PublicPortfolio() {
   useEffect(() => { api(`/api/portfolio/${username}`).then(setData).catch((err) => setError(err.message)); }, [username]);
   if (error) return <main className="public-state"><div className="eyebrow">Portfolio unavailable</div><h1>{error}</h1><Link className="button button-primary" to="/">Go to FreelanceFolio</Link></main>;
   if (!data) return <div className="loading-screen">Loading portfolio…</div>;
-  const { portfolio, projects } = data;
-  return <main className="public-page"><nav className="public-nav"><Logo /><div>{portfolio.location && <span><MapPin size={15} /> {portfolio.location}</span>}</div></nav><header className="public-hero"><div><div className="eyebrow">Available for select projects</div><h1>{portfolio.headline || 'Independent professional'}</h1><p>{portfolio.bio || 'A professional portfolio focused on thoughtful, useful work.'}</p><div className="public-actions">{portfolio.contactEmail && <a className="button button-primary" href={`mailto:${portfolio.contactEmail}`}><Mail size={17} /> Get in touch</a>}</div></div>{portfolio.profileImage ? <img className="profile-image" src={portfolio.profileImage} alt="" /> : <div className="profile-monogram">{username.slice(0, 2).toUpperCase()}</div>}</header>{portfolio.skills?.length > 0 && <section className="public-section"><h2>Skills</h2><div className="tag-row large">{portfolio.skills.map((skill) => <span key={skill}>{skill}</span>)}</div></section>}<section className="public-section"><h2>Selected work</h2>{projects.length ? <div className="public-projects">{projects.map((project) => <article key={project._id}>{project.projectImage ? <img src={project.projectImage} alt="" /> : <div className="project-placeholder"><Briefcase /></div>}<div><h3>{project.title}</h3><p>{project.description}</p><div className="public-links">{project.projectLink && <a href={project.projectLink} target="_blank" rel="noreferrer">Live <ExternalLink size={15} /></a>}{project.githubLink && <a href={project.githubLink} target="_blank" rel="noreferrer"><Code2 size={15} /> Code</a>}</div></div></article>)}</div> : <p className="muted">No published projects yet.</p>}</section><footer className="public-footer"><Logo /><div>{portfolio.socialLinks?.github && <a href={portfolio.socialLinks.github} aria-label="Code repository"><Code2 size={19} /></a>}{portfolio.socialLinks?.linkedin && <a href={portfolio.socialLinks.linkedin} aria-label="LinkedIn"><Globe size={19} /></a>}</div></footer></main>;
+  const { portfolio, projects, user } = data;
+  const name = user?.name || 'Freelancer';
+  const initials = name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+  return <main className="public-page"><nav className="public-nav"><Logo /><div>{portfolio.location && <span><MapPin size={15} /> {portfolio.location}</span>}</div></nav><header className="public-hero"><div><div className="eyebrow">Available for select projects</div><h1>{portfolio.headline || 'Independent professional'}</h1><p>{portfolio.bio || 'A professional portfolio focused on thoughtful, useful work.'}</p><div className="public-actions">{portfolio.contactEmail && <a className="button button-primary" href={`mailto:${portfolio.contactEmail}`}><Mail size={17} /> Get in touch</a>}</div></div><div className="profile-identity">{portfolio.profileImage ? <img className="profile-image" src={portfolio.profileImage} alt={`${name}'s profile`} /> : <div className="profile-monogram">{initials}</div>}<h2 className="profile-name">{name}</h2></div></header>{portfolio.skills?.length > 0 && <section className="public-section"><h2>Skills</h2><div className="tag-row large">{portfolio.skills.map((skill) => <span key={skill}>{skill}</span>)}</div></section>}<section className="public-section"><h2>Selected work</h2>{projects.length ? <div className="public-projects">{projects.map((project) => <article key={project._id}><div><h3>{project.title}</h3><p>{project.description}</p><div className="public-links">{project.projectLink && <a href={project.projectLink} target="_blank" rel="noreferrer">Live <ExternalLink size={15} /></a>}{project.githubLink && <a href={project.githubLink} target="_blank" rel="noreferrer"><Code2 size={15} /> Code</a>}</div></div></article>)}</div> : <p className="muted">No published projects yet.</p>}</section><footer className="public-footer"><Logo /><div>{portfolio.socialLinks?.github && <a href={portfolio.socialLinks.github} aria-label="Code repository"><Code2 size={19} /></a>}{portfolio.socialLinks?.linkedin && <a href={portfolio.socialLinks.linkedin} aria-label="LinkedIn"><Globe size={19} /></a>}</div></footer></main>;
 }
 
 function App() {

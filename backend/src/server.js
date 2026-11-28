@@ -105,7 +105,6 @@ app.route('/api/projects')
         title: req.body.title,
         description: req.body.description || '',
         technologies: Array.isArray(req.body.technologies) ? req.body.technologies : [],
-        projectImage: req.body.projectImage || '',
         projectLink: req.body.projectLink || '',
         githubLink: req.body.githubLink || ''
       });
@@ -123,7 +122,7 @@ app.route('/api/projects/:id')
   })
   .put(protect, async (req, res, next) => {
     try {
-      const allowed = ['title', 'description', 'technologies', 'projectImage', 'projectLink', 'githubLink'];
+      const allowed = ['title', 'description', 'technologies', 'projectLink', 'githubLink'];
       const updates = Object.fromEntries(Object.entries(req.body).filter(([key]) => allowed.includes(key)));
       const project = await Project.findOneAndUpdate({ _id: req.params.id, userId: req.user._id }, updates, { new: true, runValidators: true });
       if (!project) return res.status(404).json({ message: 'Project not found' });
@@ -150,8 +149,9 @@ app.get('/api/portfolio/:username', async (req, res, next) => {
   try {
     const portfolio = await Portfolio.findOne({ username: req.params.username.toLowerCase(), published: true });
     if (!portfolio) return res.status(404).json({ message: 'Published portfolio not found' });
+    const user = await User.findById(portfolio.userId).select('name');
     const projects = await Project.find({ userId: portfolio.userId }).sort({ createdAt: -1 });
-    res.json({ portfolio, projects });
+    res.json({ portfolio, user: user ? { name: user.name } : null, projects });
   } catch (error) { next(error); }
 });
 

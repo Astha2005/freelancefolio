@@ -111,7 +111,41 @@ function ProjectsPage() {
     await api(`/api/projects/${id}`, { method: 'DELETE' });
     load();
   };
-  return <AppShell><div className="page-heading"><div><div className="eyebrow">Work</div><h1>Projects</h1></div></div><div className="projects-layout"><form className="panel project-form" onSubmit={submit}><h2>{editing ? 'Edit project' : 'Add project'}</h2>{error && <div className="form-error">{error}</div>}<label>Project title<input required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Analytics dashboard" /></label><label>Description<textarea rows="4" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="What problem did it solve?" /></label><label>Technologies <small>Separate with commas</small><input value={form.technologies} onChange={(e) => setForm({ ...form, technologies: e.target.value })} placeholder="React, Node.js, MongoDB" /></label><label>Project image URL<input type="url" value={form.projectImage} onChange={(e) => setForm({ ...form, projectImage: e.target.value })} placeholder="https://" /></label><label>Live project URL<input type="url" value={form.projectLink} onChange={(e) => setForm({ ...form, projectLink: e.target.value })} placeholder="https://" /></label><label>GitHub URL<input type="url" value={form.githubLink} onChange={(e) => setForm({ ...form, githubLink: e.target.value })} placeholder="https://github.com/" /></label><div className="form-actions">{editing && <button type="button" className="button button-ghost" onClick={() => { setEditing(null); setForm(empty); }}>Cancel</button>}<button className="button button-primary" type="submit">{editing ? 'Save changes' : 'Add project'}</button></div></form><section className="panel project-gallery"><h2>Your work <span>{projects.length}</span></h2>{projects.length ? <div className="gallery">{projects.map((project) => <article key={project._id}>{project.projectImage ? <img src={project.projectImage} alt="" /> : <div className="project-placeholder"><Briefcase /></div>}<div className="project-card-body"><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row">{project.technologies?.map((tech) => <span key={tech}>{tech}</span>)}</div><div className="card-actions"><button className="button button-ghost" onClick={() => edit(project)}>Edit</button><button className="icon-button danger" onClick={() => remove(project._id)} aria-label={`Delete ${project.title}`}><Trash2 size={17} /></button>{project.projectLink && <a className="icon-button" href={project.projectLink} target="_blank" rel="noreferrer" aria-label="Open live project"><ExternalLink size={17} /></a>}</div></div></article>)}</div> : <div className="empty-state"><FolderKanban /><h3>No projects yet</h3><p>Your saved projects will appear here.</p></div>}</section></div></AppShell>;
+  return (
+    <AppShell>
+      <div className="page-heading"><div><div className="eyebrow">Work</div><h1>Projects</h1></div></div>
+      <div className="projects-layout">
+        <form className="panel project-form" onSubmit={submit}>
+          <h2>{editing ? 'Edit project' : 'Add project'}</h2>
+          {error && <div className="form-error">{error}</div>}
+          <label>Project title<input required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Analytics dashboard" /></label>
+          <label>Description<textarea rows="4" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="What problem did it solve?" /></label>
+          <label>Technologies <small>Separate with commas</small><input value={form.technologies} onChange={(e) => setForm({ ...form, technologies: e.target.value })} placeholder="React, Node.js, MongoDB" /></label>
+          <label>Live project URL<input type="url" value={form.projectLink} onChange={(e) => setForm({ ...form, projectLink: e.target.value })} placeholder="https://" /></label>
+          <label>GitHub URL<input type="url" value={form.githubLink} onChange={(e) => setForm({ ...form, githubLink: e.target.value })} placeholder="https://github.com/" /></label>
+          <div className="form-actions">
+            {editing && <button type="button" className="button button-ghost" onClick={() => { setEditing(null); setForm(empty); }}>Cancel</button>}
+            <button className="button button-primary" type="submit">{editing ? 'Save changes' : 'Add project'}</button>
+          </div>
+        </form>
+        <section className="panel project-gallery">
+          <h2>Your work <span>{projects.length}</span></h2>
+          {projects.length ? <div className="gallery">{projects.map((project) => <article key={project._id}>
+            {project.projectImage ? <img src={project.projectImage} alt="" /> : <div className="project-placeholder"><Briefcase /></div>}
+            <div className="project-card-body">
+              <h3>{project.title}</h3><p>{project.description}</p>
+              <div className="tag-row">{project.technologies?.map((tech) => <span key={tech}>{tech}</span>)}</div>
+              <div className="card-actions">
+                <button className="button button-ghost" onClick={() => edit(project)}>Edit</button>
+                <button className="icon-button danger" onClick={() => remove(project._id)} aria-label={`Delete ${project.title}`}><Trash2 size={17} /></button>
+                {project.projectLink && <a className="icon-button" href={project.projectLink} target="_blank" rel="noreferrer" aria-label="Open live project"><ExternalLink size={17} /></a>}
+              </div>
+            </div>
+          </article>)}</div> : <div className="empty-state"><FolderKanban /><h3>No projects yet</h3><p>Your saved projects will appear here.</p></div>}
+        </section>
+      </div>
+    </AppShell>
+  );
 }
 
 function PublicPortfolio() {

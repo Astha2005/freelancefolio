@@ -12,7 +12,6 @@ const portfolioSchema = new mongoose.Schema({
   experience: [{ company: String, role: String, startDate: String, endDate: String, description: String }],
   contactEmail: { type: String, trim: true, lowercase: true, default: '' },
   socialLinks: {
-    website: { type: String, default: '' },
     github: { type: String, default: '' },
     linkedin: { type: String, default: '' }
   },

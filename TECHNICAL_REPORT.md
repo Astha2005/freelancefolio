@@ -41,7 +41,7 @@ The application is divided into a browser frontend and a server-side API:
 1. **Requirements and design:** The product requirements and software requirements specify registration, authentication, profile management, project CRUD (create, read, update, and delete), publishing, public retrieval, and responsive interfaces.
 2. **Data and API implementation:** The backend uses Express routes and Mongoose models to store users, portfolios, and projects in MongoDB. Authenticated routes use JWT bearer tokens, and resource queries are scoped to the signed-in user.
 3. **Interface implementation:** The React single-page application provides landing, authentication, dashboard, profile, project-management, and public portfolio views. React Router handles client-side navigation, and the frontend calls the API using `fetch`.
-4. **Deployment preparation:** Netlify configuration describes the frontend build and SPA fallback; a Render blueprint describes the Node.js API service and its required environment variables.
+4. **Deployment preparation:** The Render Blueprint describes the static frontend, Node.js API service, and their required environment variables.
 5. **Verification basis:** The repository README records frontend build, backend syntax, database connection, and API smoke checks as passed. No automated test files are tracked in the repository, and no deployment URL or production usage results are supplied.
 
 ## Findings / Body
@@ -86,7 +86,7 @@ The server also configures Helmet, restricts CORS to configured origins plus loc
 
 The README reports successful frontend production-build, backend syntax, MongoDB connection, health endpoint, frontend HTTP, and API smoke checks covering registration, login, profile update and publishing, project creation, and public portfolio retrieval. These are repository-reported results; this report did not independently repeat those checks. The backend package defines a Node test command, but no checked-in test files are present.
 
-Deployment configuration is prepared for Netlify and Render, with MongoDB Atlas intended for production storage. The deployment guide explains the environment variables and deployment sequence. However, the feature-status document marks cloud deployment as incomplete. The repository therefore supports a conclusion of **deployment readiness/configuration present**, not **confirmed live production deployment**.
+Deployment configuration is prepared for Render, with MongoDB Atlas intended for production storage. The deployment guide explains the environment variables and deployment sequence. However, the feature-status document marks cloud deployment as incomplete. The repository therefore supports a conclusion of **deployment readiness/configuration present**, not **confirmed live production deployment**.
 
 ### 6. Limitations and opportunities for further work
 
@@ -114,7 +114,7 @@ The repository documentation reports successful local build and smoke checks, bu
 6. Collections and stored fields. [DATABASE.md](DATABASE.md).
 7. Security controls documented for the project. [SECURITY.md](SECURITY.md).
 8. Documented verification checks. [TESTING.md](TESTING.md).
-9. Deployment configuration and instructions. [DEPLOYMENT.md](DEPLOYMENT.md), [netlify.toml](netlify.toml), and [render.yaml](render.yaml).
+9. Deployment configuration and instructions. [DEPLOYMENT.md](DEPLOYMENT.md) and [render.yaml](render.yaml).
 10. Backend routes and middleware. [backend/src/server.js](backend/src/server.js), [backend/src/middleware/auth.js](backend/src/middleware/auth.js), and [backend/src/middleware/error.js](backend/src/middleware/error.js).
 11. MongoDB schemas. [backend/src/models/User.js](backend/src/models/User.js), [backend/src/models/Portfolio.js](backend/src/models/Portfolio.js), and [backend/src/models/Project.js](backend/src/models/Project.js).
 12. Frontend application, authentication, and API client. [frontend/src/App.jsx](frontend/src/App.jsx), [frontend/src/AuthContext.jsx](frontend/src/AuthContext.jsx), and [frontend/src/api.js](frontend/src/api.js).

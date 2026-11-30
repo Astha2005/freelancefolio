@@ -16,7 +16,8 @@ services:
         sync: false
       - key: CLIENT_URL
         sync: false
-  - type: static
+  - type: web
+    runtime: static
     name: freelancefolio
     rootDir: frontend
     buildCommand: npm ci && npm run build
